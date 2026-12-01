@@ -5,12 +5,9 @@
 #include <stdlib.h>
 #include "seqEditor.h"
 
-
 int main() {
-	int c=0;
 	seqEditor theEditor; 
 	theEditor.init(); 
-	
 	initscr();
 	raw();     // block ctrl chars; treat as just keypresses	
 	noecho();	 		
@@ -25,7 +22,7 @@ int main() {
 	init_pair(6, COLOR_YELLOW, COLOR_BLUE);
 	init_pair(7, COLOR_YELLOW, COLOR_BLACK);
 	init_pair(8, COLOR_BLACK, COLOR_GREEN);
-
+	int c=0;
 	while( (c = getch()) && (theEditor.keepOn) ) {
 		if (c!=-1) { theEditor.keyPressed(c); }
 		theEditor.draw(stdscr);
@@ -33,7 +30,6 @@ int main() {
 	}
 	theEditor.abort(0,true);
 	endwin();
-
 }
 
 
