@@ -18,11 +18,23 @@ namespace stk {
     of simultaneous voices) via a #define in the
     Drummer.h.
 
+    to do: 
+    1) directory scanning instead of hardcoding samples
+    2) load characters-- only load files starting with a character 
+        + use the second character to set how the sequencers refer to it
+    3) preloading of samples
+    4) format things: .wav works, whew, moving on. 
+    6) filters
+    7) tuning via playback speed
+    9) split this into multiple other sampler types
+    a) a sample library instead of loading the samples yourself?  
+
+
     by Perry R. Cook and Gary P. Scavone, 1995--2023.
 */
 /***************************************************/
 
-const int DRUM_NUMWAVES = 12;
+const int DRUM_NUMWAVES = 35; // per orca
 const int DRUM_POLYPHONY = 4;
 
 class inDrummer2 : public Instrmnt
@@ -32,7 +44,7 @@ class inDrummer2 : public Instrmnt
   /*!
     An StkError will be thrown if the rawwave path is incorrectly set.
   */
-  inDrummer2( void );
+  inDrummer2( char instSet );
 
   //! Class destructor.
   ~inDrummer2( void );
@@ -62,8 +74,12 @@ class inDrummer2 : public Instrmnt
   */
   StkFrames& tick( StkFrames& frames, unsigned int channel = 0 );
 
- protected:
 
+  std::string helpStr; 
+
+ protected:
+  std::string waveNames[35]; 
+  int soundsLoaded; 
   FileWvIn waves_[DRUM_POLYPHONY];
   OnePole  filters_[DRUM_POLYPHONY];
   std::vector<int> soundOrder_;
