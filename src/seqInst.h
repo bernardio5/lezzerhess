@@ -1,16 +1,13 @@
 #pragma once
 
 #include "seqTunerRow.h"
+#include "seqDescs.h"
+#include "inMixer.h"
 
 // stk/sound-related
 #define __OS_LINUX__ 1
 #include "../include/Instrmnt.h"
-#include "../include/RtAudio.h"
-#include "inMixer.h"
-#include <math.h>
-#include <algorithm>
-#include <cstdlib>
-using std::min;
+
 using namespace stk;
 
 
@@ -30,7 +27,7 @@ public:
     seqInst() {}
     ~seqInst();
 
-    void init(int myRow, char type, seqTunerRow *t, inMixer *mx);
+    void init(int myRow, char type, seqTunerRow *t, inMixer *mx, seqDescs *d);
     Instrmnt *getInstp() { return instP; }
     void editType(char c); 
     std::string getDefaults(); // returns 8 chars that are good defaults for the current inst 
@@ -42,6 +39,8 @@ public:
     seqTunerRow *theTuner;
     Instrmnt *instP; 
     inMixer *theMixer;
+    seqDescs *theDescs;
+    char infoStr[2000];
     
     void triggerAsSampDrum(char evt, seqKeyable *ctrls);
     void triggerAsSynDrum(char evt, seqKeyable *ctrls);
@@ -52,3 +51,4 @@ public:
     void triggerAsSimple(char evt, seqKeyable *ctrls);
     
 };
+
