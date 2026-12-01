@@ -1,11 +1,12 @@
 #include "seqRow.h"
 
 
-void seqRow::init(int rw, seqMet *m, seqTunerRow *t, inMixer *mx,
+void seqRow::init(int rw, seqMet *m, seqTunerRow *t, inMixer *mx, seqDescs *d,
       char whichInst, char *initSeq, int lv) {
     myRow = rw;
     theMet = m;
-    myInst.init(myRow, whichInst, t, mx);
+    myInst.init(myRow, whichInst, t, mx, d);
+    theDescs = d;
     // message init below
     isLive = lv;
     timer.initF(0.0); // how long till next keyframes
@@ -19,6 +20,8 @@ void seqRow::init(int rw, seqMet *m, seqTunerRow *t, inMixer *mx,
     editPace = 8;  // tempo (BPM) is global. tempo for this row is global*(pace/8)
     step = -1; 
     lastStep = -1; 
+    loopLen = 16;
+    editLoopLen = 16;
     measureStart = -2;
     lastEvtT = -99.0;
     
@@ -35,10 +38,20 @@ void seqRow::init(int rw, seqMet *m, seqTunerRow *t, inMixer *mx,
 
 void seqRow::edit(int col, char ch) {
     if (col<SEQ_STEPS) {
+        if (ch==';') { 
+            for (int i=0; i<SEQ_STEPS; ++i) { 
+                if (editSeq[i]==';') {
+                    editSeq[i] = ' ';
+                }
+            }
+            editSeq[col] = ';';
+            editLoopLen = col; 
+        }
+
         editSeq[col] = ch; 
         return;
     }
-    if (col<SEQ_RT_START) {
+    if ((col<SEQ_RT_START)&&(ch!=';')) {
       switch (col) {
         case 16: timer.setC(ch); break;
         case 17: lerpTime = ch; break;
@@ -157,7 +170,7 @@ void seqRow::update() {
     //if (isLive) {
     //  doCopy = true; // always copy over if live
     //}
-    if (step>15) { // new measure 
+    if (step>=loopLen) { // new measure 
       step = step % SEQ_STEPS; 
       measureStart = theMet->tick; // formal: new measure now.  
       if (timer.dec()) { 
@@ -172,7 +185,7 @@ void seqRow::update() {
       pace = editPace;
       float lerpSteps = (float)(seqOrca::CtoI(lerpTime));
       //             #measures * steps/mes * ticks/step      / ticks/sec
-      float lerpT = (lerpSteps * SEQ_STEPS * 0.03125 * pace) / theMet->tickFreq;
+      float lerpT = (lerpSteps * SEQ_STEPS * 0.5 * pace) / theMet->tickFreq;
       for (int i=0; i<SEQ_CTRL_CT; ++i) { 
         keys[i].key(lerpT, theMet->lastTime); 
       }
@@ -204,6 +217,8 @@ void seqRow::draw(WINDOW *win, int row) {
     buffer[SEQ_STEPS+1] = lerpTime;
     buffer[SEQ_STEPS+2] = editInst;
     buffer[SEQ_STEPS+3] = seqOrca::ItoC(editPace);
+    buffer[SEQ_RT_START+SEQ_STEPS+0]= 'x';
+    buffer[SEQ_RT_START+SEQ_STEPS+1]= 'x';
     buffer[SEQ_RT_START+SEQ_STEPS+2]= myInst.myType;
     buffer[SEQ_RT_START+SEQ_STEPS+3]= seqOrca::ItoC(pace);
     for (int i=0; i<SEQ_CTRL_CT; ++i) { 
@@ -224,19 +239,11 @@ void seqRow::draw(WINDOW *win, int row) {
     mvaddch(row,stepPl, buffer[stepPl]); 
     attroff(COLOR_PAIR(8));
     if (myRow==0) { 
-      mvwprintw(stdscr, 17,0, "%s", debugMsg); 
+      mvwprintw(stdscr, 23,0, "%s", debugMsg); 
     }
+
+    helpString = "sequencer row       \nst " + std::to_string(step) + " \n" + myInst.infoStr;
+
 }
 
 
-
-void seqRow::getHelpString(char *buffer) { 
-  //                 01234567890123456789
-    std::string hs = myInst.getInfo(); 
-    sprintf(buffer, "sequencer row       \nst %d pc %d ms %d \n 0 %4.2f 1 %4.2f\n2 %4.2f 3 %4.2f\n4 %4.2f 5 %4.2f\n6 %4.2f 7 %4.2f\n%s\n",
-          step, pace, measureStart,
-          keys[0].val(),keys[1].val(),keys[2].val(),
-          keys[3].val(),keys[4].val(),keys[5].val(),
-          keys[6].val(),keys[7].val(),
-          hs.c_str()); 
-}
