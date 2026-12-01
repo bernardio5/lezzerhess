@@ -2,6 +2,18 @@
 /*! \class inSimple2
     \brief STK wavetable/noise instrument.
 
+    This class combines a looped wave, a
+    noise source, a biquad resonance filter,
+    a one-pole filter, and an ADSR envelope
+    to create some interesting sounds.
+
+    Control Change Numbers: 
+       - Filter Pole Position = 2
+       - Noise/Pitched Cross-Fade = 4
+       - Envelope Rate = 11
+       - Gain = 128
+
+    by Perry R. Cook and Gary P. Scavone, 1995--2023.
 */
 /***************************************************/
 
