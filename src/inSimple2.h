@@ -30,9 +30,6 @@ class inSimple2 : public Instrmnt
 {
  public:
   //! Class constructor.
-  /*!
-    An StkError will be thrown if the rawwave path is incorrectly set.
-  */
   inSimple2( void );
 
   //! Class destructor.
