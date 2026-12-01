@@ -34,7 +34,7 @@ public:
     void edit(int col, char c); 
     void update();
     void draw(WINDOW *win);
-    void getHelpString(char *buffer);
+    std::string helpString; 
 
     void setBPM(); // "edit" helper to munge the 3 digits to the keyable bpm
 
@@ -44,4 +44,5 @@ public:
     seqKeyable bpm, r, d; 
     seqMet *theMet;
     int lastStep; 
+    char debugStr[80]; 
 };
