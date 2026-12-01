@@ -92,7 +92,7 @@ Instruments defg are FM-synthesis Instrmnts: BeeThree, a Hammond Organ; FMVoices
 
 These are not like the voices on your Casiotone! These are the wild-math feral versions. FMVoices's output for a given note-on is quite dependent on what other notes it's been playing recently. I was dicking around with a struck Glass Harmonica, and it *exploded* (mather term for "produced exponentially growing output").
 
-I mean, exploded in the nicest way. I'm not doing this to reimplement a VL-Tone, right? 
+I *liked* that it exploded. Weird crap behavior is the *raison d'etre* of homebrew tools, *oui*?
 
 Instrument Z is also the default, so if you go past 'g', you always get a STK "Simple" Instrmnt, which has a sine generator connected to a noise generator and some reverb and feedback. It has an ADSR envelope, controls 0-3, and a cross-fade between the noise and the tone, control 4. It *seems* like it would be good for synthetic percussion, but I haven't been pleased by my results yet. 
 
