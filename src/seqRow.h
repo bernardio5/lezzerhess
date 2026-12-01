@@ -9,6 +9,7 @@
 #include "seqOrca.h"
 #include "seqInst.h"
 #include "seqTunerRow.h"
+#include "seqDescs.h"
 
 class seqRow {
 /* for each row, each character has a different use
@@ -31,19 +32,19 @@ Rows generate one event per update/seq step. Want more? Got a lot of rows.
 
 public:
     seqRow() {}
-    void init(int rw, seqMet *m, seqTunerRow *t, inMixer *mx,
+    void init(int rw, seqMet *m, seqTunerRow *t, inMixer *mx, seqDescs *d,
       char whichInst, char *initSeq, int lv);
 
     void edit(int col, char c); 
     void update();
     void draw(WINDOW *win, int row);
-    void getHelpString(char *buffer);
+    std::string helpString;
     Instrmnt *getInstp() { return myInst.instP; } // oo hiding
 
     int myRow;
     seqMet *theMet;
     seqInst myInst;
-    long myNote; // # returned by voicer::noteOn 
+    seqDescs *theDescs; 
 
     // if active, all edits are immediately copied from editSeq to playingSeq
     // if not, edits are copied only when timer goes to 0.
