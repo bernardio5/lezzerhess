@@ -10,13 +10,12 @@
 #include "seqRow.h"
 #include "seqTimeRow.h"
 #include "seqTunerRow.h"
+#include "seqDescs.h"
 
 // stk/sound-related
 #define __OS_LINUX__ 1
 #include "../include/RtAudio.h"
-//#include "../include/Messager.h"
 #include "inMixer.h"
-//#include "../include/SKINImsg.h"
 #include <math.h>
 #include <algorithm>
 #include <cstdlib>
@@ -24,16 +23,13 @@
 
 using std::min;
 using namespace stk;
-// other libs to look at: FMod, ?? 
 
 // The TickData structure holds all the class instances and data that
 // are shared by the various processing functions.
 //     man, I need time from this. 
 struct TickData {
-    //Voicer voicer;
     inMixer mixer; 
     double streamTime; 
-//    int std;
     int counter;
     char errMsg[80];
 };
@@ -67,8 +63,9 @@ private:
     static seqTimeRow timeRow; 
     static seqRow seqRows[SEQ_ROW_CT];
     static seqTunerRow tunerRow; 
+    static seqDescs theDescs; 
 
-    char helpString[200], debugString[79], cutSeq[SEQ_STEPS], cutSettings[8];  
+    char debugString[79], cutSeq[SEQ_STEPS], cutSettings[8];  
     char editString[80]; 
 
     // keypress helper fns
