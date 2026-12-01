@@ -1,5 +1,4 @@
-<img width="845" height="613" alt="Screenshot from 2026-11-12 14-29-18" src="https://github.com/user-attachments/assets/fad4ee3b-5029-415c-b742-c175810ca7d8" />
-
+<img width="856" height="802" alt="Screenshot From 2026-12-01 09-10-01" src="https://github.com/user-attachments/assets/03211906-0805-4e4a-9dd7-3f07b269686a" />
 
 README for lhsrhs ("Left-Hand Side/Right-Hand Side") ("Lezzerhess")
 
@@ -7,8 +6,8 @@ Reader beware! This is an "Esoteric" interface. It's inscrutable! It might not b
 
 I really made this for myself. I imagine using it in a performance! In the performance, I'd project my desktop, and the audience would see what I'm doing, and it would be dense, fast, colorful, and clearly, controlling the music generation, somehow. I have prioritized feature inclusion, control terseness and interface density (20 sequencers simultaneously editable! 160 controls lerping simultaneously), not ease of use or scrutability. For instance, it uses its own numbering system! For instance, do you know what "lerping" is? Read on!
 
-It's a Linux console program; to run it, you'll probably have to build it, and to do that, you'll need to duplicate this project, install the STK audio toolkit, and copy its "include" directory into the directory that contains this README.
-Then, in a console, cd to that directory and use the "make" command. It should build in, like, 2 seconds. You might also have to install the "ncurses" library, but usually, ncurses comes installed with your Linux.  
+It's a Linux console program; to run it, you'll probably have to build it, and to do that, you'll need to duplicate this project, install the STK audio toolkit (https://ccrma.stanford.edu/software/stk/index.html) (and also the "asound" library), and copy its "include" directory into the directory that contains this README.
+Then, in a console, cd to that directory and use the "make" command. It should build in, like, 5 seconds. You might also have to install the "ncurses" library, but usually, ncurses comes installed with your Linux.  
 
 Then enter "./lhsrhs" and off you go!
 
@@ -65,11 +64,13 @@ INSTruments 1, 2 and 3 are sampler drumsets a, b, and c.
 
 There is a data directory. In it, there are many files, some beginning with the letter 'a', then an Orca, then a '_'. Instrument 1 loads the 'a' samples, and the second letter of the filename determines what Orca you put in the sequencer to play that sound. Drumset 'a' is a standard drum kit. Instrument 'b' is conga and timbale samples, and 'c' is tabla samples (courtesy of the "One Laptop Per Child Initiative" (those were so cute (and doomed)!): thanks, y'all!). The loading is automatic; change the files/filenames and you'll hear different sounds the next time you start Lezzerhess. They don't have to be drum sounds, you know. What makes a drum sound drummy?
 
+When you're on the row of a drum sampler, the names of the loaded sample files will show up in blue on the right. That blue area will show info for whatever instrument is selected for the row you're on. Usually, it's the name, a 20-character description, and what the controls for the instrument do. The info is read from the file "data/inDesc.txt". 
+
 Notice that the controls for the sampler drums default to 'xxxxxxx5'. The 'x''s mean that that control isn't used. The rightmost control is the volume-- drums are loud! 5 is turning it way down. I'd like to have controls for playback speed, maybe some granular synthesis, IDK, someday, todo!
 
-INST4 is the "synth drum"; it doesn't work. 
+INST4 is the "synth drum"; it doesn't work because I'm still thinking about what it should be.
 
-INST5 is a sine oscillator with an ADSR envelope and a volume control (col 27). ADSRs are set by first 4 controls. Sequencer Orcas control the pitch. The sine instrument is TUNED (see below). The sine inst wants "note off" commands; put '.''s in the sequence. If you don't, it just plays forever, your call. 
+INST5 is a sine oscillator with an ADSR envelope and a volume control (col 27). ADSRs are set by first 4 controls. (Green) Sequencer Orcas control the pitch. The sine instrument is TUNED (see below). The sine inst wants "note off" commands; put '.''s in the sequence. If you don't, it just plays until the next note event. 
 
 Wow, I just realized that you might not know what an "ADSR envelope" is. Or what an "oscillator" being a "sine" would signify. This *is* esoteric. https://cmtext.com/synthesis/chapter4_waveforms.php
 
@@ -81,19 +82,25 @@ Note that the sine doesn't have a filter: filters don't affect sine waves-- no h
 
 8 is noise. HPF freq is controlled in the seq, ADSR same, volume, same. But I hear you saying: but what about low-pass? Shush. 
 
-Instruments a-i are more-or-less directly included "Instrmnt"s (that's the parent class name) from "The Synthesis ToolKit in C++ (STK)" by Perry R. Cook & Gary P. Scavone-- which is not the usual STK that millions of C++ folks use daily, so good luck Googling it. https://ccrma.stanford.edu/software/stk/index.html
+Instruments 9-g are more-or-less directly included "Instrmnt"s (that's the parent class name) from "The Synthesis ToolKit in C++ (STK)" by Perry R. Cook & Gary P. Scavone-- which is not the usual STK that millions of C++ folks use daily, so good luck Googling it. https://ccrma.stanford.edu/software/stk/index.html
 
-Instruments a-d are the presets for the "BandedWG" Instrmnt. They're kinda quiet, so up the volume. Uniform Bar, Tuned Bar, Glass Harmonica, and Tibetan Bowl. Kinda drone-y, kinda chime-y. BandedWG.h specifies 5 control messages, which I've mapped to controls 0-4.
+Instruments 9-c are the presets for the "BandedWG" Instrmnt. They're kinda quiet, so up the volume. Uniform Bar, Tuned Bar, Glass Harmonica, and Tibetan Bowl. Kinda drone-y, kinda chime-y. BandedWG.h specifies 6 control messages, which I've mapped to controls 0-5. 
 
-Instruments e-i are FM-synthesis Instrmnts: BeeThree, a Hammond Organ; FMVoices, which kinda can sometimes sound like a human;  Rhodey, a piano-ish thing that Herbie Hancock might like; TubeBell, which is chimey and kinda a standard FM synth voice; and Wurley, another Hancocky piano. 
+Poorly! It's quite easy to find control settings that make the instruments make no sound. Especially if you set control 5 to more than 'i', which flips a boolean and causes them to model objects being struck instead of bowed. 
 
-Instrument Z is also the default, so if you go past 'e', you always get a STK "Simple" Instrmnt, which has a sine generator connected to a noise generator and some reverb and feedback. It has an ADSR envelope, controls 0-3, and a cross-fade between the noise and the tone, control 4. It *seems* like it would be good for synthetic percussion, but I haven't been pleased by my results yet. 
+Instruments defg are FM-synthesis Instrmnts: BeeThree, a Hammond Organ; FMVoices, which kinda can sometimes sound like a human;  Rhodey, a piano-ish thing that Herbie Hancock might like; TubeBell, which is chimey and kinda a standard FM synth voice; and Wurley, another Hancocky piano. 
+
+These are not like the voices on your Casiotone! These are the wild-math feral versions. FMVoices's output for a given note-on is quite dependent on what other notes it's been playing recently. I was dicking around with a struck Glass Harmonica, and it *exploded* (mather term for "produced exponentially growing output").
+
+I mean, exploded in the nicest way. I'm not doing this to reimplement a VL-Tone, right? 
+
+Instrument Z is also the default, so if you go past 'g', you always get a STK "Simple" Instrmnt, which has a sine generator connected to a noise generator and some reverb and feedback. It has an ADSR envelope, controls 0-3, and a cross-fade between the noise and the tone, control 4. It *seems* like it would be good for synthetic percussion, but I haven't been pleased by my results yet. 
 
 All the instruments have default settings. Not all instruments use all 8 controls; the default settings put 'x''s on those by convention. You can edit the x's, but nothing will happen. Ctrl-X is cut; if you use cut when the cursor is over a row's controls, they'll all get set to defaults. 
 
 ctrl-x, ctrl-c, and ctrl-v are cut, copy, and paste, like my muscle memory says. (Oh, your muscle memory is for Vim? You poor thing.) There are separate copy/paste memories for sequences and controls, so you can't accidentally paste a sequence onto controls. 
 
-Other instruments are WIP. Something fm, something granular, something theremin-ish, the synth-drum, something with different filters. A filter bank would be groovy, maybe something with 4 rows and then a filter bank maybe. Existing instruments are 20-150 lines of code, so watch this space. 
+Other instruments are WIP. Something fm, something granular, something theremin-ish, the synth-drum, something with different filters. A filter bank would be groovy, like it would insert itself into the output of a target row and mush it up. Existing instruments are 20-150 lines of code, so watch this space. 
 
 Okay, so: lhsrhs is for making techno, right? So having a track that's beat plus a kewl/sick sound sample that you play every 4 (or 1) measures for the whole track like it's ironic or a comment (looking at you, Orbital)-- gotta support that. 
 
@@ -150,8 +157,6 @@ ctrl-m sets control 7, the rightmost one, to 0, which always the row's volume. c
 
 ctrl-q makes the program quit/exit/stop/end. 
 
-ctrl-wasd do the video-game standard up,left,down, and right.
-
 
 To sum up: 
 
@@ -164,15 +169,14 @@ The LHS's are editable. The timer copies left to right.
 
 ctrl-q quits, ctrl-g means 'go'.
 
-Now form a band.
+-- Now form a band. --
 
 
 To Do: 
-The LHS previewing is not yet implemented. Bug with decimal lerps. 
+The LHS previewing is not yet implemented. 
 Many more instruments: tunable samplers, synth drum, FILTERS. Filterbank rows. 
 Something that chains rows for the sake of having multi-measure sequences.
 Hotkeys for SEQ edits: reverse, shuffle, randomize, decimate, harmonize.
-Instruments can give helpful text strings so I don't have to memorize everything; I need to update those. 
 The tuner's sequencing is off by one. 
 Controls that are not LERPing should be cheaper
 Sound synthesis should be on its own thread. STK streams might already be doing that.
