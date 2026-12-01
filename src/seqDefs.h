@@ -1,7 +1,7 @@
 #pragma once
 
 // # seq rows 
-#define SEQ_ROW_CT 18
+#define SEQ_ROW_CT 20
 
 // length of row displays in chars
 #define SEQ_COL_CT 56  
@@ -23,9 +23,9 @@
 #define SEQ_INST_NULL '0'
 
 // mine
-#define SEQ_IN_DRUM '1'
-#define SEQ_IN_CONGA '2'
-#define SEQ_IN_TABLA '3'
+#define SEQ_IN_SAMP_A '1'
+#define SEQ_IN_SAMP_B '2'
+#define SEQ_IN_SAMP_C '3'
 #define SEQ_IN_SYNDRUM '4'
 
 #define SEQ_IN_SINE '5'   
@@ -87,6 +87,7 @@ And you'd probably have to scale things anyway.
 
 
 */
+
 
 
 
