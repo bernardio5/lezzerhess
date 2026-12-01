@@ -64,8 +64,7 @@ public:
     void edit(int col, char c); 
     void update();
     void draw(WINDOW *win);
-    void getHelpString(char *buffer);
-
+    std::string helpString; 
 
     int tune(int deg); // midi note from deg
     float freq(int deg); // frequency from degree
