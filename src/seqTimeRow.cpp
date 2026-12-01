@@ -13,6 +13,7 @@ void seqTimeRow::init(seqMet *m) {
     r.init(0.0); // reverb
     d.init(0.0); // delay
     lastStep = SEQ_STEPS -1; // first one flips us over 
+    sprintf(debugStr, "boo.");
 }
 
 
@@ -61,15 +62,24 @@ void seqTimeRow::draw(WINDOW *stdscr) {
     int h = floor(bpmv/100.0);
     int t = floor((bpmv-(h*100.0))/10.0);
     int o = floor(bpmv-(h*100.0)-(t*10.0));
-    buffer[SEQ_RT_START+lastStep] = '+';
     buffer[SEQ_RT_START+SEQ_STEPS+4] = seqOrca::ItoC(h);
     buffer[SEQ_RT_START+SEQ_STEPS+5] = seqOrca::ItoC(t);
     buffer[SEQ_RT_START+SEQ_STEPS+6] = seqOrca::ItoC(o);
     buffer[SEQ_RT_START+SEQ_STEPS+10] = r.getCurrentC();
     buffer[SEQ_RT_START+SEQ_STEPS+11] = d.getCurrentC();
-    attron(COLOR_PAIR(1));
-    mvwprintw(stdscr, 0,0, "%s", buffer); 
-    attroff(COLOR_PAIR(1));
+    char cols[] = "11111771111177";
+    for (int i=0; i<SEQ_COL_CT; ++i) {
+      int sel = floor(i/4); 
+      int col = (int)cols[sel] - (int)('0');
+      attron(COLOR_PAIR(col));
+      mvaddch(0,i, buffer[i]); 
+      attroff(COLOR_PAIR(col));
+    }  
+    mvwprintw(stdscr, 25,0, "%s", debugStr);  
+
+    helpString = "time row             \ntick   step       \nbpm:           \n";
+//        theMet->tick, lastStep, (bpm.val())*250.0); 
+
 }
 
 
@@ -79,10 +89,11 @@ void seqTimeRow::update() {
     d.update(theMet->lastTime); 
     theMet->setBPM(bpm.val()*250.0);
     int step = (theMet->tick >> 2) % SEQ_STEPS;  // tick/4 is steps  
-    if (lastStep>step) { 
-      if (timer.dec()) { 
-        // if timer is going to 0, 
-        float lerpT = ((float)lerpTime) * (theMet->tickFreq * SEQ_STEPS);
+    if (lastStep>step) { // new measure
+      if (timer.dec()) { // timer going off: start lerps      
+        //             #measures * steps/mes * ticks/step      / ticks/sec
+        float lerpT = (lerpTime * 64.0) / theMet->tickFreq;
+        sprintf(debugStr, "timerow: lerpTime %d lerpt %f ", lerpTime, lerpT);
         bpm.key(lerpT, theMet->lastTime); // should work normally? eeehh?
         r.key(lerpT, theMet->lastTime); 
         d.key(lerpT, theMet->lastTime);
@@ -92,9 +103,4 @@ void seqTimeRow::update() {
 }
 
 
-void seqTimeRow::getHelpString(char *buffer) { 
-    //               01234567890123456789
-    sprintf(buffer, "time row             \ntick %d  step %d      \nbpm: %f          \n", 
-        theMet->tick, lastStep, (bpm.val())*250.0); 
-}
 
