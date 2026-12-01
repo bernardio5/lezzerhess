@@ -64,6 +64,21 @@ void seqTunerRow::draw(WINDOW *win) {
     attron(COLOR_PAIR(8));
     mvaddch(SEQ_ROW_CT+1,step, buffer[step]); 
     attroff(COLOR_PAIR(8));
+
+
+    //            01234567890123456789
+    helpString = "tuner row           \ntonic    \nmodified tonic  \n0                   \n";
+/*        tonic, modTonic, 
+        seqOrca::CtoI(scale[0]),
+        seqOrca::CtoI(scale[1]),
+        seqOrca::CtoI(scale[2]),
+        seqOrca::CtoI(scale[3]),
+        seqOrca::CtoI(scale[4]),
+        seqOrca::CtoI(scale[5]),
+        seqOrca::CtoI(scale[6]),
+        seqOrca::CtoI(scale[7])); 
+*/
+
 }
 
 
@@ -87,20 +102,6 @@ void seqTunerRow::update() {
     lastStep = step;
 }
 
-
-void seqTunerRow::getHelpString(char *buffer) { 
-    //               01234567890123456789
-    sprintf(buffer, "tuner row           \ntonic %d   \nmodified tonic %d  \n0 %d %d %d %d\n %d %d %d %d\n", 
-        tonic, modTonic, 
-        seqOrca::CtoI(scale[0]),
-        seqOrca::CtoI(scale[1]),
-        seqOrca::CtoI(scale[2]),
-        seqOrca::CtoI(scale[3]),
-        seqOrca::CtoI(scale[4]),
-        seqOrca::CtoI(scale[5]),
-        seqOrca::CtoI(scale[6]),
-        seqOrca::CtoI(scale[7])); 
-}
 
 
 int seqTunerRow::tune(int noteDegree) {
