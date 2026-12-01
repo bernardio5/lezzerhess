@@ -1,4 +1,6 @@
+
 #include "seqInst.h"
+#include "seqDescs.h"
 
 // my own!
 #include "inDrummer2.h"
@@ -6,6 +8,11 @@
 #include "inWaves.h"
 #include "inSimple2.h"
 #include "inSynDrum.h"
+
+#include "../include/RtAudio.h"
+#include <math.h>
+#include <algorithm>
+#include <cstdlib>
 
 
 // direct children of instrument class
@@ -28,6 +35,7 @@
 #include "../include/Wurley.h"
 
 #include "../include/SKINImsg.h"
+using std::min;
 
 
 seqInst::~seqInst() { // deallocate elements
@@ -35,12 +43,13 @@ seqInst::~seqInst() { // deallocate elements
 }
 
 
-void seqInst::init(int rw, char type, seqTunerRow *t, inMixer *mx) { 
+void seqInst::init(int rw, char type, seqTunerRow *t, inMixer *mx, seqDescs *d) { 
 	myRow = rw; 
 	myType = SEQ_INST_NULL;
 	theTuner = t; 
 	theMixer = mx; 
 	instP = 0; 
+	theDescs = d;
 	editType(type); 
 }
 
@@ -50,19 +59,21 @@ void seqInst::editType(char type) {
 	Instrmnt *newp = 0; 
 	StkFloat tonic = (StkFloat)theTuner->freq(0);
     inBandedWG2 *b;
+    inDrummer2 *d; 
+    char tempStr[1490];
 	switch (type) { 
-		case SEQ_IN_DRUM: 		newp = new inDrummer2('a'); break;
-		case SEQ_IN_CONGA: 		newp = new inDrummer2('b'); break;
-		case SEQ_IN_TABLA: 		newp = new inDrummer2('c'); break;
+		case SEQ_IN_SAMP_A:		d = new inDrummer2('a'); strcpy(tempStr, d->helpStr.c_str()); newp=d; break;
+		case SEQ_IN_SAMP_B:		d = new inDrummer2('b'); strcpy(tempStr, d->helpStr.c_str()); newp=d; break;
+		case SEQ_IN_SAMP_C:		d = new inDrummer2('c'); strcpy(tempStr, d->helpStr.c_str()); newp=d; break;
 		case SEQ_IN_SYNDRUM: 	newp = new inSynDrum(); break;
 	    case SEQ_IN_SINE: 			 
 	    case SEQ_IN_SQUARE: 
 	    case SEQ_IN_SAW: 
 	    case SEQ_IN_NOISE: 		newp = new inWaves(type); break;
-		case SEQ_IN_BAR: 		b = new inBandedWG2(); b->setPreset(0); newp = b; break;
-		case SEQ_IN_TUNEDBAR: 	b = new inBandedWG2(); b->setPreset(1); newp = b; break;
-		case SEQ_IN_GLASSHARM: 	b = new inBandedWG2(); b->setPreset(2); newp = b; break;
-		case SEQ_IN_BOWL: 		b = new inBandedWG2(); b->setPreset(3); newp = b; break;
+		case SEQ_IN_BAR: 		b = new inBandedWG2(); b->setPreset(0); newp=b; break;
+		case SEQ_IN_TUNEDBAR: 	b = new inBandedWG2(); b->setPreset(1); newp=b; break;
+		case SEQ_IN_GLASSHARM: 	b = new inBandedWG2(); b->setPreset(2); newp=b; break;
+		case SEQ_IN_BOWL: 		b = new inBandedWG2(); b->setPreset(3); newp=b; break;
 		case SEQ_IN_B3:	 		newp = new BeeThree(); break;
 		case SEQ_IN_FMVOICES:	newp = new FMVoices(); break;
 		case SEQ_IN_RHODEY:	 	newp = new Rhodey(); break;
@@ -84,6 +95,9 @@ void seqInst::editType(char type) {
 		if (instP!=0) { delete instP; }
 		instP = newp; 
 		theMixer->setInst(myRow, instP);
+		char tmp[500];
+		theDescs->getBlurb(type, tmp); 
+		sprintf(infoStr, "%s\n%s", tmp, tempStr); 
 	}
 }
 
@@ -91,9 +105,9 @@ void seqInst::editType(char type) {
 std::string seqInst::getDefaults() {
 	std::string res = "12iixxxi"; 
 	switch (myType) { 
-		case SEQ_IN_CONGA: 
-		case SEQ_IN_TABLA: 	
-		case SEQ_IN_DRUM: 		res = "xxxxxxx5"; break;  // 'x'=>unused dont care
+		case SEQ_IN_SAMP_A: 
+		case SEQ_IN_SAMP_B: 	
+		case SEQ_IN_SAMP_C: 	res = "xxxxxxx5"; break;  // 'x'=>unused dont care
 		case SEQ_IN_SYNDRUM: 	res = "24ii48f5"; break;  
 
 	    case SEQ_IN_SINE: 			 
@@ -120,9 +134,9 @@ std::string seqInst::getDefaults() {
 
 void seqInst::trigger(char evt, seqKeyable *ctrls) {
 	switch (myType) { 
-		case SEQ_IN_CONGA: 
-		case SEQ_IN_TABLA: 	
-		case SEQ_IN_DRUM: 		triggerAsSampDrum(evt, ctrls); break; 
+		case SEQ_IN_SAMP_A: 
+		case SEQ_IN_SAMP_B: 	
+		case SEQ_IN_SAMP_C: 	triggerAsSampDrum(evt, ctrls); break; 
 		case SEQ_IN_SYNDRUM: 	triggerAsSynDrum(evt, ctrls); break; 
 
 	    case SEQ_IN_SINE: 			 
@@ -143,46 +157,6 @@ void seqInst::trigger(char evt, seqKeyable *ctrls) {
 
 		default: 				triggerAsSimple(evt, ctrls); break; 
 	}
-}
-
-
-std::string seqInst::getInfo() {
-	std::string res = "unimplemented  "; 
-	switch (myType) { 					//"123456789012345"
-		case SEQ_IN_CONGA: 		res = "Conga   (b0-bi)"; break;
-		case SEQ_IN_TABLA: 		res = "Tabla   (c0-c7)"; break;
-		case SEQ_IN_DRUM: 		res = "Drum Kit(a0-an)"; break;
-		case SEQ_IN_SYNDRUM: 	res = "SynDrum        "; break;
-
-	    case SEQ_IN_SINE: 		res = "Simple/Sine    "; break; 		 
-	    case SEQ_IN_SQUARE: 	res = "Simple/Square  "; break; 	
-	    case SEQ_IN_SAW: 		res = "Simple/Saw     "; break; 	
-	    case SEQ_IN_NOISE: 		res = "Simple/Noise   "; break; 	
-
-		case SEQ_IN_BAR: 		res = "Uniform Bar    "; break; 	
-		case SEQ_IN_TUNEDBAR:	res = "Tuned Bar      "; break;
-		case SEQ_IN_GLASSHARM:	res = "Glass Harmonica"; break; 
-		case SEQ_IN_BOWL:		res = "Tibetan Bowl   "; break;
-
-		case SEQ_IN_B3:	 		res = "BeeThree       "; break;
-		case SEQ_IN_FMVOICES:	res = "FMVoices       "; break;
-		case SEQ_IN_RHODEY:	 	res = "Rhodey         "; break;
-		case SEQ_IN_TUBEBELL:	res = "TubeBell       "; break;
-		case SEQ_IN_WURLEY:	 	res = "Wurley         "; break;
-/*
-		case SEQ_IN_BLOW: 		res = "BlowBotl       "; break;
-		case SEQ_IN_BOWED: 		res = "Bowed          "; break;
-		case SEQ_IN_FLUTE: 		res = "Flute          "; break;
-		case SEQ_IN_PLUCKED: 	res = "Plucked        "; break;
-		case SEQ_IN_SHAKERS:	res = "Shakers        "; break;
-		case SEQ_IN_SITAR:	 	res = "Sitar          "; break;
-		case SEQ_IN_STIF:	 	res = "StifKarp       "; break;
-		case SEQ_IN_VOICE:	 	res = "VoicForm       "; break;
-		case SEQ_IN_WHISTLE:	res = "Whistle        "; break;*/
-
-		default:	 			res = "Simple         "; break;
-	} 
-	return res;
 }
 
 
@@ -263,11 +237,11 @@ void seqInst::triggerAsFM(char evt, seqKeyable *ctrls) {
 // 
 void seqInst::triggerAsSynDrum(char evt, seqKeyable *ctrls) {
 	instP->controlChange(0, ctrls[0].val()); // noise ADSR A - secs
-	instP->controlChange(1, ctrls[1].val()); //            D - secs * 0.1
+	instP->controlChange(1, ctrls[1].val()); //            D - secs 
 	instP->controlChange(2, ctrls[2].val()); // noise max
 	instP->controlChange(3, ctrls[3].val()); // noise filter z-pole 
 	instP->controlChange(4, ctrls[4].val()); // ring ADSR  A - secs
-	instP->controlChange(5, ctrls[5].val()); //            D - secs * 0.1
+	instP->controlChange(5, ctrls[5].val()); //            D - secs
 	instP->controlChange(6, ctrls[6].val()); // ring max
 	StkFloat amp = ctrls[7].val(); // should be range [0,1]
 	if (evt=='.') { 
@@ -297,3 +271,4 @@ void seqInst::triggerAsSimple(char evt, seqKeyable *ctrls) {
         instP->noteOn( pitch, amp );
 	}
 }
+
