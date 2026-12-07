@@ -6,8 +6,7 @@ Reader beware! This is an "Esoteric" interface. It's inscrutable! It might not b
 
 Who am I kidding: I'm the only person who will ever run it. I imagine using it in a performance: I'd project my desktop, and the audience would see what I'm doing, and it would be dense, fast, colorful, and clearly, controlling the music generation, somehow. I have prioritized feature inclusion, control terseness and interface density (20 sequencers simultaneously editable! 160 controls lerping simultaneously), not ease of use or scrutability. For instance, it uses its own numbering system! For instance, do you know what "lerping" is? Read on!
 
-It's a Linux console program; to run it, you'll probably have to build it, and to do that, you'll need to duplicate this project, install the STK audio toolkit ([https://ccrma.stanford.edu/software/stk/index.html](https://ccrma.stanford.edu/software/stk/compile.html)) (and also the "asound" library),
-then, in a console, cd to that directory and use the "make" command. It should build in, like, 5 seconds. You might also have to install the "ncurses" library, if you're not already using it for everything.   
+It's a Linux console program; to run it, you'll probably have to build it, and to do that, you'll need to duplicate this project, install the STK audio toolkit (https://ccrma.stanford.edu/software/stk/compile.html), then, in a console, cd to that directory and use the "make" command. It should build in, like, 5 seconds. You might also have to install the "ncurses" library if you're not already using it for *everything*-- tch why wouldn't you?   
 
 Then enter "./lhsrhs" and off you go!
 
@@ -90,7 +89,7 @@ Poorly! It's quite easy to find control settings that make the instruments make 
 
 Instruments defg are FM-synthesis Instrmnts: BeeThree, a Hammond Organ; FMVoices, which kinda can sometimes sound like a human;  Rhodey, a piano-ish thing that Herbie Hancock might like; TubeBell, which is chimey and kinda a standard FM synth voice; and Wurley, another Hancocky piano. 
 
-These are not like the voices on your Casiotone! These are the wild-math feral versions. FMVoices's output for a given note-on is quite dependent on what other notes it's been playing recently. I was dicking around with a struck Glass Harmonica, and it *exploded* (mather term for "produced exponentially growing output").
+These are not like the voices on your Casiotone! These are the wild-math feral versions. FMVoices's output for a given note-on is quite dependent on what other notes it's been playing recently. I was dicking around with a struck Glass Harmonica, and it *exploded* (mather term for "entered a positive-feedback state that generates exponentially growing output").
 
 I *liked* that it exploded. Weird crap behavior is the *raison d'etre* of homebrew tools, *oui*?
 
@@ -132,7 +131,9 @@ For instance, to use a c-major key, set the tonic to 24, and the other controls 
 
 So, rows that use the tuner provide a "degree" and use the tuner to convert the degree to a frequency for the oscillator or filter. To get a sine instrument to play a scale, put "0.1.2.3.4.5.6.7." in its sequence. Chords are easy: 0,2, and 4 is the major triad. 
 
-"Wait!" says the alert reader, "you could just include whatever accidental you want in the scale, and then adjust how you form chords, right?" Sure-- do that.
+"Um," says the GDAL: "you know that degree is traditionally numbered from 1, yes?" Yes: not my fault musician indexing is off by one. 
+
+"Wait!" they reply, tuning out my pedantry, "you could just include whatever accidental you want in the scale, and then adjust how you form chords, right?" Sure-- do that.
 
 You can't use one row to play two notes at once-- use two rows. There's only one timer row, so everything is chronologically synchronized, and there's only one tuner row, so everything is tuned the same. 
 
@@ -173,12 +174,21 @@ ctrl-q quits, ctrl-g means 'go'.
 
 
 To Do: 
-The LHS previewing is not yet implemented. 
+The LHS previewing is not yet implemented.
+
+Oughta fix PACE to just be ticks/step ugh more time crap. 
+
 Many more instruments: tunable samplers, synth drum, FILTERS. Filterbank rows. 
+
 Something that chains rows for the sake of having multi-measure sequences.
+
 Hotkeys for SEQ edits: reverse, shuffle, randomize, decimate, harmonize.
+
 The tuner's sequencing is off by one. 
+
 Controls that are not LERPing should be cheaper
+
 Sound synthesis should be on its own thread. STK streams might already be doing that.
+
 
 
