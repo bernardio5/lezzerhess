@@ -4,10 +4,10 @@ README for lhsrhs ("Left-Hand Side/Right-Hand Side") ("Lezzerhess")
 
 Reader beware! This is an "Esoteric" interface. It's inscrutable! It might not be for you. You will have to read this to get it to do anything. Control-Q quits! Control-c is the "cut" part of cut and paste, which might frustrate some people. Also, it's *nerdy*: the interface is built in ncurses, which is also used by Vim: esoteric. VT-100 support: check! 
 
-I really made this for myself. I imagine using it in a performance! In the performance, I'd project my desktop, and the audience would see what I'm doing, and it would be dense, fast, colorful, and clearly, controlling the music generation, somehow. I have prioritized feature inclusion, control terseness and interface density (20 sequencers simultaneously editable! 160 controls lerping simultaneously), not ease of use or scrutability. For instance, it uses its own numbering system! For instance, do you know what "lerping" is? Read on!
+Who am I kidding: I'm the only person who will ever run it. I imagine using it in a performance: I'd project my desktop, and the audience would see what I'm doing, and it would be dense, fast, colorful, and clearly, controlling the music generation, somehow. I have prioritized feature inclusion, control terseness and interface density (20 sequencers simultaneously editable! 160 controls lerping simultaneously), not ease of use or scrutability. For instance, it uses its own numbering system! For instance, do you know what "lerping" is? Read on!
 
-It's a Linux console program; to run it, you'll probably have to build it, and to do that, you'll need to duplicate this project, install the STK audio toolkit (https://ccrma.stanford.edu/software/stk/index.html) (and also the "asound" library), and copy its "include" directory into the directory that contains this README.
-Then, in a console, cd to that directory and use the "make" command. It should build in, like, 5 seconds. You might also have to install the "ncurses" library, but usually, ncurses comes installed with your Linux.  
+It's a Linux console program; to run it, you'll probably have to build it, and to do that, you'll need to duplicate this project, install the STK audio toolkit ([https://ccrma.stanford.edu/software/stk/index.html](https://ccrma.stanford.edu/software/stk/compile.html)) (and also the "asound" library),
+then, in a console, cd to that directory and use the "make" command. It should build in, like, 5 seconds. You might also have to install the "ncurses" library, if you're not already using it for everything.   
 
 Then enter "./lhsrhs" and off you go!
 
@@ -29,13 +29,13 @@ Editing the LHS has no immediate effect! Say you want "090" there-- 90 beats per
 
 The rightmost red '0' is the TIMER. If you put a number in it, that number decreases by one at the beginning of every loop. When the TIMER goes to 0, your edits are copied over to the RHS. If you've edited the BPM, you'll hear the tempo change. Edits are only done at the beginning of measures; it's more musical. 
 
-The other red digit is the LERP. 'LERP' stands for "LinEar intRPolate" (yes, they really just wanted to say "lerp")-- to change something at a constant rate over some period of time. The default lerp time is 0-- instant change. Setting the lerp digit to 2 causes the lerp to go on for 2 measures. 
+The other red digit is the LERP. 'LERP' stands for "LinEar intRPolate" (yeah, they really just wanted to say "lerp")-- to change something at a constant rate over some period of time. The default lerp time is 0-- instant change. Setting the lerp digit to 2 causes the lerp to go on for 2 measures. 
 
 So, try setting the tempo to 180, the lerp to 8, and then set the timer to 1: the tempo will increase to 180 over 8 measures. The things that are yellow-orange can be lerped; that's why I made them yellow-orange.  
 
 Okay, set BPM, TIMER digit, LERP: that's what the top row, the TIMER row, does.
 
-Oh, but wait! You, the alert reader, might have just muttered to yourself: "only up to 9 measures?" Because the TIMER and LERP are single digits. Well, actually, almost all the characters in the program are ORCA numbers. If you know about hexadecimal numbers, ORCAs are like that, but more so. That is, 0 is 0, 1 is 1, 2 is 2, .. 9 is 9, and then, like hexadecimal, a is 10, b is 11, .. f is 15, BUT THEN g is 16, and then we just keep going till we get to z being 35. They're called "Orcas" in worshipful homage to Orca (https://100r.co/site/orca.html). A mathematician would call it "Triantaexial notataion" or something? "Orca". 
+Oh, but wait! You, the alert reader, might have just muttered to yourself: "only up to 9 measures?" Because the TIMER and LERP are single digits. Well, actually, almost all the characters in the program are ORCA numbers. If you know about hexadecimal numbers, ORCAs are like that, but more so. That is, 0 is 0, 1 is 1, 2 is 2, .. 9 is 9, and then, like hexadecimal, a is 10, b is 11, .. f is 15, BUT THEN g is 16, and then we just keep going till we get to z being 35. They're called "Orcas" in worshipful homage to Orca (https://100r.co/site/orca.html). A mathematician/Greek weeaboo would call it "Triantaexial notataion" or something? "Orca". 
 
 So, you can LERP for up to 35 measures. And the timer can be set to wait for up to 35 measures. But I kept the BPM as decimal digits so I wouldn't have to convert 110 to a two-digit Orca (32) in my head. 
 
