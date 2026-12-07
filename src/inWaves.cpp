@@ -17,6 +17,7 @@
     
 */
 /***************************************************/
+#include "seqDefs.h"
 
 #include "inWaves.h"
 #include <cmath>
@@ -25,20 +26,26 @@ namespace stk {
 
 inWaves :: inWaves( char wavetype ) {
   type = wavetype;
-  switch (wavetype) {
+  switch (type) {
     case SEQ_IN_SINE:     sin_ = new SineWave();    break; 
     case SEQ_IN_SQUARE:   sq_ = new BlitSquare();   break; 
     case SEQ_IN_SAW:      saw_ = new BlitSaw();     break;
     case SEQ_IN_NOISE:    noise_ = new Noise();     break;
   }
 //  loop_ = new FileLoop( (Stk::rawwavePath() + "impuls10.raw").c_str(), true );
-  filter_.setPole( 0.5 );
-  baseFrequency_ = 440.0;
-  setFrequency( baseFrequency_ );
+  setFrequency( 440.0 );
   adsr_.setAllTimes( 0.05, 0.05, 0.9, 0.05 ); // 22v2ixxm  
+  filter_.setPole( 0.5 );
 }
 
-inWaves :: ~inWaves() { }
+inWaves :: ~inWaves() { 
+  switch (type) {
+    case SEQ_IN_SINE:     delete sin_;	break; 
+    case SEQ_IN_SQUARE:   delete sq_;   break; 
+    case SEQ_IN_SAW:      delete saw_;  break;
+    case SEQ_IN_NOISE:    delete noise_;break;
+  }
+}
 
 void inWaves :: setFrequency( StkFloat frequency ) {
   switch (type) {

@@ -1,10 +1,10 @@
 #pragma once
-#include "../include/Instrmnt.h"
-#include "../include/ADSR.h"
-#include "../include/FileLoop.h"
-#include "../include/OnePole.h"
-#include "../include/BiQuad.h"
-#include "../include/Noise.h"
+#include "stk/Instrmnt.h"
+#include "stk/ADSR.h"
+#include "stk/FileLoop.h"
+#include "stk/OnePole.h"
+#include "stk/BiQuad.h"
+#include "stk/Noise.h"
 
 namespace stk {
 

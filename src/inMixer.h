@@ -1,7 +1,7 @@
 #pragma once
 
 #include "seqDefs.h"
-#include "../include/Voicer.h"
+#include "stk/Voicer.h"
 
 namespace stk {
 

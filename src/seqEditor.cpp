@@ -125,7 +125,7 @@ void seqEditor::draw(WINDOW *win) {
     }
     tunerRow.draw(win); 
     attron(COLOR_PAIR(2));
-    for (int i=2; i<35; ++i) { // clear screen
+    for (int i=0; i<42; ++i) { // clear screen
         mvwprintw(stdscr, i,58, "                      ");  
     }
     std::string helpString = " ";
@@ -135,7 +135,7 @@ void seqEditor::draw(WINDOW *win) {
       default:              helpString = seqRows[caretY-1].helpString; break;
     }
     int hsx=58; 
-    int hsy=2; 
+    int hsy=0; 
     for (int i=0; i<strlen(helpString.c_str()); ++i) { 
         if (helpString[i]=='\n') { hsx=58; ++hsy; }
         if (helpString[i]=='#') { hsx=58; ++hsy; }

@@ -9,32 +9,32 @@
 #include "inSimple2.h"
 #include "inSynDrum.h"
 
-#include "../include/RtAudio.h"
+#include "stk/RtAudio.h"
 #include <math.h>
 #include <algorithm>
 #include <cstdlib>
 
 
 // direct children of instrument class
-#include "../include/BlowBotl.h"
-#include "../include/Bowed.h"
-#include "../include/Flute.h"
-#include "../include/Plucked.h"
-#include "../include/Shakers.h"
-//#include "../include/Simple.h"
-#include "../include/Sitar.h"
-#include "../include/StifKarp.h"
-#include "../include/VoicForm.h"
-#include "../include/Whistle.h"
+#include "stk/BlowBotl.h"
+#include "stk/Bowed.h"
+#include "stk/Flute.h"
+#include "stk/Plucked.h"
+#include "stk/Shakers.h"
+//#include "stk/Simple.h"
+#include "stk/Sitar.h"
+#include "stk/StifKarp.h"
+#include "stk/VoicForm.h"
+#include "stk/Whistle.h"
 
 // children of FM
-#include "../include/BeeThree.h"
-#include "../include/FMVoices.h"
-#include "../include/Rhodey.h"
-#include "../include/TubeBell.h"
-#include "../include/Wurley.h"
+#include "stk/BeeThree.h"
+#include "stk/FMVoices.h"
+#include "stk/Rhodey.h"
+#include "stk/TubeBell.h"
+#include "stk/Wurley.h"
 
-#include "../include/SKINImsg.h"
+#include "stk/SKINImsg.h"
 using std::min;
 
 
@@ -61,6 +61,7 @@ void seqInst::editType(char type) {
     inBandedWG2 *b;
     inDrummer2 *d; 
     char tempStr[1490];
+    sprintf(tempStr, "--");
 	switch (type) { 
 		case SEQ_IN_SAMP_A:		d = new inDrummer2('a'); strcpy(tempStr, d->helpStr.c_str()); newp=d; break;
 		case SEQ_IN_SAMP_B:		d = new inDrummer2('b'); strcpy(tempStr, d->helpStr.c_str()); newp=d; break;
@@ -97,18 +98,18 @@ void seqInst::editType(char type) {
 		theMixer->setInst(myRow, instP);
 		char tmp[500];
 		theDescs->getBlurb(type, tmp); 
-		sprintf(infoStr, "%s\n%s", tmp, tempStr); 
+		sprintf(infoStr, "%s%s", tmp, tempStr); 
 	}
 }
 
 
-std::string seqInst::getDefaults() {
+std::string seqInst::getDefaults() { 
 	std::string res = "12iixxxi"; 
 	switch (myType) { 
 		case SEQ_IN_SAMP_A: 
 		case SEQ_IN_SAMP_B: 	
 		case SEQ_IN_SAMP_C: 	res = "xxxxxxx5"; break;  // 'x'=>unused dont care
-		case SEQ_IN_SYNDRUM: 	res = "24ii48f5"; break;  
+		case SEQ_IN_SYNDRUM: 	res = "1322eiy8"; break;  
 
 	    case SEQ_IN_SINE: 			 
 	    case SEQ_IN_SQUARE: 

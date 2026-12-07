@@ -1,9 +1,9 @@
 #pragma once
-#include "../include/Instrmnt.h"
-#include "../include/DelayL.h"
-#include "../include/BowTable.h"
-#include "../include/ADSR.h"
-#include "../include/BiQuad.h"
+#include "stk/Instrmnt.h"
+#include "stk/DelayL.h"
+#include "stk/BowTable.h"
+#include "stk/ADSR.h"
+#include "stk/BiQuad.h"
 
 namespace stk {
 

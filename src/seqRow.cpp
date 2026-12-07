@@ -242,7 +242,7 @@ void seqRow::draw(WINDOW *win, int row) {
       mvwprintw(stdscr, 23,0, "%s", debugMsg); 
     }
 
-    helpString = "sequencer row       \nst " + std::to_string(step) + " \n" + myInst.infoStr;
+    helpString = myInst.infoStr;
 
 }
 

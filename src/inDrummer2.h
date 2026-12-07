@@ -1,7 +1,7 @@
 #pragma once
-#include "../include/Instrmnt.h"
-#include "../include/FileWvIn.h"
-#include "../include/OnePole.h"
+#include "stk/Instrmnt.h"
+#include "stk/FileWvIn.h"
+#include "stk/OnePole.h"
 
 namespace stk {
 

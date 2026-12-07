@@ -14,7 +14,7 @@
 
 // stk/sound-related
 #define __OS_LINUX__ 1
-#include "../include/RtAudio.h"
+#include "stk/RtAudio.h"
 #include "inMixer.h"
 #include <math.h>
 #include <algorithm>

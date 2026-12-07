@@ -36,7 +36,7 @@ inDrummer2 :: inDrummer2( char instSet ) : Instrmnt()
   soundOrder_ = std::vector<int> (DRUM_POLYPHONY, -1);
   soundNumber_ = std::vector<int> (DRUM_POLYPHONY, -1);
 
-  std::string path = "/home/neal/nomad/consoled/mine/data"; 
+  std::string path = "./data"; 
 
   for (int i=0; i<35; ++i) {
     waveNames[i] = "x";
@@ -52,7 +52,7 @@ inDrummer2 :: inDrummer2( char instSet ) : Instrmnt()
       waveNames[place] = fn;
     }
   }
-  helpStr = " ";
+  helpStr = "";
   for (int i=0; i<35; ++i) { 
       helpStr = helpStr + waveNames[i] + "\n";
       ++soundsLoaded;

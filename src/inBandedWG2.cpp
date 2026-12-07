@@ -30,7 +30,7 @@
 /***************************************************/
 
 #include "inBandedWG2.h"
-#include "../include/SKINImsg.h"
+#include "stk/SKINImsg.h"
 #include <cmath>
 
 namespace stk {

@@ -1,14 +1,12 @@
 #pragma once
 
-#include "../include/Instrmnt.h"
-#include "../include/SineWave.h"
-#include "../include/BlitSquare.h"
-#include "../include/BlitSaw.h"
-#include "../include/Noise.h"
-#include "../include/OnePole.h"
-#include "../include/ADSR.h"
-
-#include "seqDefs.h"
+#include "stk/Instrmnt.h"
+#include "stk/SineWave.h"
+#include "stk/BlitSquare.h"
+#include "stk/BlitSaw.h"
+#include "stk/Noise.h"
+#include "stk/OnePole.h"
+#include "stk/ADSR.h"
 
 namespace stk {
 

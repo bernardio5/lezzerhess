@@ -6,7 +6,7 @@
 
 // stk/sound-related
 #define __OS_LINUX__ 1
-#include "../include/Instrmnt.h"
+#include "stk/Instrmnt.h"
 
 using namespace stk;
 

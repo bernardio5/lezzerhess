@@ -1,10 +1,10 @@
 #pragma once
-#include "../include/Instrmnt.h"
-#include "../include/ADSR.h"
-#include "../include/FileLoop.h"
-#include "../include/OnePole.h"
-#include "../include/BiQuad.h"
-#include "../include/Noise.h"
+#include "stk/Instrmnt.h"
+#include "stk/ADSR.h"
+#include "stk/BlitSquare.h"
+#include "stk/OnePole.h"
+#include "stk/BiQuad.h"
+#include "stk/Noise.h"
 
 namespace stk {
 
@@ -13,14 +13,16 @@ namespace stk {
     \brief wavetable/noise percussion
 
     Combines noise and ringing, with different ADSR's
-    ADSR waits for note off! 
+    Envelopes are hardcoded for sustain/release to be ~0: noteoff's irrelevant. 
+    
 
+  
     Control Change Numbers: 
-      Noise ADSR: A=0, D=1, max=2,  SR===0
-      Noise Filter Pole: 2
-      3===x
-      Ringtone ADSR: A=4, D=5, max=6, SR===0
-      ring waveform can be sin or square; crossfade of that is 
+      Noise ADSR: A=0, D=1, SR===0.02    
+      Ringtone ADSR: A=2, D=3, SR===0.02
+      ringtone is square. 
+      crossfade = 4 
+
 
     Two generators, one noise & one tone
     Each has its own triangular envelope, specified by
@@ -81,36 +83,30 @@ class inSynDrum : public Instrmnt
   StkFrames& tick( StkFrames& frames, unsigned int channel = 0 );
 
  protected:
+  ADSR      adsr1_, adsr2_; 
+  BlitSquare *sq_; 
+  Noise     noise_;
 
-  ADSR      adsr_; 
-  FileLoop *loop_;
   OnePole   filter_;
   BiQuad    biquad_;
-  Noise     noise_;
-  StkFloat  baseFrequency_;
-  StkFloat  loopGain_;
+  StkFloat  crossfade_, loopGain_, lastFreq_;
 
 };
 
 inline StkFloat inSynDrum :: tick( unsigned int )
 {
-  lastFrame_[0] = loopGain_ * loop_->tick();
-  biquad_.tick( noise_.tick() );
-  lastFrame_[0] += (1.0 - loopGain_) * biquad_.lastOut();
+
+  lastFrame_[0] = (1.0-crossfade_) * adsr1_.tick() * noise_.tick(); 
+  lastFrame_[0] += crossfade_ * adsr2_.tick() * sq_->tick(); 
+  //biquad_.tick( lastFrame_[0] );
+  //lastFrame_[0] += (1.0 - loopGain_) * biquad_.lastOut();
   lastFrame_[0] = filter_.tick( lastFrame_[0] );
-  lastFrame_[0] *= adsr_.tick();
   return lastFrame_[0];
 }
 
 inline StkFrames& inSynDrum :: tick( StkFrames& frames, unsigned int channel )
 {
   unsigned int nChannels = lastFrame_.channels();
-#if defined(_STK_DEBUG_)
-  if ( channel > frames.channels() - nChannels ) {
-    oStream_ << "inSynDrum::tick(): channel and StkFrames arguments are incompatible!";
-    handleError( StkError::FUNCTION_ARGUMENT );
-  }
-#endif
 
   StkFloat *samples = &frames[channel];
   unsigned int j, hop = frames.channels() - nChannels;
